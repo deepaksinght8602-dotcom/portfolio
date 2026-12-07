@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Deepak Singh Tomar, Electrical and Computer Engineering student at MITS Gwalior.">
+  <title>Deepak Singh Tomar | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #101a2c;
+      --card: #151f32;
+      --text: #e5e7eb;
+      --muted: #aab5c5;
+      --primary: #38bdf8;
+      --secondary: #818cf8;
+      --border: #263449;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 20px; padding: 18px 8%;
+      background: rgba(11, 17, 32, .96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .logo { color: var(--primary); font-size: 1.35rem; font-weight: 800; text-decoration: none; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; }
+    nav ul a { color: var(--text); text-decoration: none; font-size: .95rem; transition: color .2s; }
+    nav ul a:hover { color: var(--primary); }
+
+    section { padding: 82px 8%; scroll-margin-top: 76px; }
+    .hero {
+      min-height: 82vh; display: flex; align-items: center; justify-content: space-between;
+      gap: 48px;
+    }
+    .hero-content { max-width: 700px; }
+    .eyebrow { color: var(--primary); font-weight: 700; letter-spacing: 2px; }
+    h1 { margin: 12px 0; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.12; }
+    h1 span, .section-title span { color: var(--primary); }
+    .hero h2 { font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 600; color: #cbd5e1; }
+    .hero p, .about-copy, .card p, .education-card p, .contact p { color: var(--muted); }
+    .hero p { margin: 18px 0 28px; font-size: 1.08rem; }
+    .avatar {
+      flex: 0 0 250px; width: 250px; height: 250px; border-radius: 50%;
+      display: grid; place-items: center; color: var(--bg); font-size: 4.5rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 0 65px rgba(56, 189, 248, .18);
+    }
+    .button {
+      display: inline-block; margin: 5px 8px 5px 0; padding: 11px 22px;
+      border: 1px solid var(--primary); border-radius: 8px;
+      background: var(--primary); color: #07111f; text-decoration: none; font-weight: 700;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-3px); background: #fff; border-color: #fff; }
+    .button.outline { background: transparent; color: var(--primary); }
+    .button.outline:hover { color: #07111f; }
+
+    .alt-section { background: var(--surface); }
+    .section-title { text-align: center; margin-bottom: 38px; font-size: clamp(1.8rem, 4vw, 2.3rem); }
+    .about-copy { max-width: 850px; margin: auto; text-align: center; font-size: 1.05rem; }
+    .education-card {
+      max-width: 720px; margin: auto; padding: 26px;
+      background: var(--card); border: 1px solid var(--border);
+      border-left: 4px solid var(--primary); border-radius: 12px;
+    }
+    .education-card h3, .card h3 { color: var(--primary); margin-bottom: 9px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+    .card {
+      padding: 24px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--card); transition: transform .2s, border-color .2s;
+    }
+    .card:hover, .education-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+    .skills-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .skill {
+      padding: 8px 15px; border: 1px solid #29415d; border-radius: 7px;
+      background: #1d3048; color: #7dd3fc;
+    }
+    .project-link { display: inline-block; margin-top: 13px; color: var(--primary); font-weight: 700; text-decoration: none; }
+    .project-link:hover { text-decoration: underline; }
+    .contact { text-align: center; }
+    .contact p { margin: 10px 0 20px; }
+    footer { padding: 22px 8%; text-align: center; color: #94a3b8; border-top: 1px solid var(--border); }
+
+    @media (max-width: 760px) {
+      nav { flex-direction: column; }
+      nav ul { justify-content: center; gap: 10px 16px; }
+      .hero { min-height: auto; padding-top: 65px; flex-direction: column-reverse; text-align: center; }
+      .avatar { flex-basis: auto; width: 185px; height: 185px; font-size: 3.4rem; }
+      section { padding: 65px 6%; }
+    }
+    @media (max-width: 380px) {
+      nav ul { gap: 8px 12px; font-size: .85rem; }
+      .button { margin-right: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a class="logo" href="#home">Deepak.dev</a>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">HELLO, I'M</div>
+        <h1>Deepak Singh <span>Tomar</span></h1>
+        <h2>Engineering Student | Developer | Tech Enthusiast</h2>
+        <p>
+          I am a second-year Electrical and Computer Engineering student
+          interested in embedded systems, IoT, robotics and web development.
+          I enjoy building practical technology solutions and learning by doing.
+        </p>
+        <a class="button" href="#projects">Explore Projects</a>
+        <a class="button outline" href="#contact">Contact Me</a>
+      </div>
+      <div class="avatar" aria-label="Deepak Tomar initials">DT</div>
+    </section>
+
+    <section class="alt-section" id="about">
+      <h2 class="section-title">About <span>Me</span></h2>
+      <p class="about-copy">
+        Hello! I'm Deepak Singh Tomar, a second-year engineering student at
+        Madhav Institute of Technology and Science (MITS), Gwalior, pursuing
+        Electrical and Computer Engineering (EACE). I enjoy working with
+        microcontrollers, sensors, robotics and modern web technologies.
+        My goal is to develop useful, innovative solutions through continuous
+        learning, collaboration and hands-on experience.
+      </p>
+    </section>
+
+    <section id="education">
+      <h2 class="section-title">My <span>Education</span></h2>
+      <div class="education-card">
+        <h3>Bachelor of Technology (B.Tech)</h3>
+        <p><strong>Madhav Institute of Technology and Science (MITS), Gwalior</strong></p>
+        <p>Branch: Electrical and Computer Engineering (EACE)</p>
+        <p>Year: 2nd Year | Semester: 3rd</p>
+        <p>CGPA: 7.2</p>
+      </div>
+    </section>
+
+    <section class="alt-section" id="skills">
+      <h2 class="section-title">Technical <span>Skills</span></h2>
+      <div class="skills-wrap">
+        <span class="skill">C Programming</span>
+        <span class="skill">C++</span>
+        <span class="skill">Python</span>
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">Arduino UNO</span>
+        <span class="skill">ESP32</span>
+        <span class="skill">Raspberry Pi 5</span>
+        <span class="skill">Raspberry Pi Pico W</span>
+        <span class="skill">IoT</span>
+        <span class="skill">Sensors</span>
+        <span class="skill">Embedded Systems</span>
+        <span class="skill">Robotics</span>
+        <span class="skill">Web Development</span>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">My <span>Projects</span></h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Obstacle Avoiding Robot</h3>
+          <p>
+            Developed a robotic vehicle using Arduino, an ultrasonic sensor
+            and motor control to detect obstacles and navigate automatically.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Smart Farming System</h3>
+          <p>
+            Created an ESP32-based smart farming device integrating sensors
+            to support agricultural monitoring and automation.
+          </p>
+        </article>
+        <article class="card">
+          <h3>SwasthayaNet</h3>
+          <p>
+            Developed a functional healthcare website focused on providing
+            accessible digital healthcare-related services.
+          </p>
+          <a class="project-link" href="https://swasthayanet.lovable.app" target="_blank" rel="noopener noreferrer">Visit Website &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="alt-section" id="achievements">
+      <h2 class="section-title">My <span>Achievements</span></h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Google DevFest</h3>
+          <p>Participated in Google-organized DevFest and worked on solving a BRICS-related problem.</p>
+        </article>
+        <article class="card">
+          <h3>Hackathon Participation</h3>
+          <p>Participated in multiple hackathons, gaining experience in teamwork, innovation and problem-solving.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2 class="section-title">Contact <span>Me</span></h2>
+      <p>Have a project idea or collaboration opportunity? Feel free to connect.</p>
+      <p><strong>Email:</strong> <a href="mailto:deepaksinght8602@gmail.com">deepaksinght8602@gmail.com</a></p>
+      <a class="button" href="mailto:deepaksinght8602@gmail.com">Send Me an Email</a>
+      <a class="button outline" href="https://github.com/deepaksinght8602-dotcom" target="_blank" rel="noopener noreferrer">Visit My GitHub</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Deepak Singh Tomar. All rights reserved.</p>
+    <p>Designed with passion and creativity.</p>
+  </footer>
+</body>
+</html>
